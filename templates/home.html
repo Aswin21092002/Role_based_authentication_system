@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Welcome</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    .home-card {
+      background-color: white;
+      padding: 2rem 3rem;
+      border-radius: 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .home-card h1 {
+      margin-bottom: 1.5rem;
+      color: #333;
+      font-size: 2rem;
+    }
+
+    .home-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .home-buttons a {
+      padding: 12px 24px;
+      background-color: #2575fc;
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background-color 0.3s ease-in-out;
+    }
+
+    .home-buttons a:hover {
+      background-color: #1a5edb;
+    }
+  </style>
+</head>
+<body>
+  <div class="home-card">
+    <h1>👋 Welcome to the Role-Based Auth System</h1>
+    <p>Please register or log in to continue.</p>
+    <div class="home-buttons">
+      <a href="/register">Register</a>
+      <a href="/login">Login</a>
+    </div>
+  </div>
+</body>
+</html>

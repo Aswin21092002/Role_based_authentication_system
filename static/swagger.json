@@ -1,0 +1,63 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Role Auth API",
+    "version": "1.0"
+  },
+  "basePath": "/",
+  "paths": {
+    "/login": {
+      "post": {
+        "summary": "Login user",
+        "parameters": [
+          { "in": "formData", "name": "username", "required": true, "type": "string" },
+          { "in": "formData", "name": "password", "required": true, "type": "string" }
+        ],
+        "responses": { "200": { "description": "Successful login" } }
+      }
+    },
+    "/user-info": {
+      "post": {
+        "summary": "Post user profile info",
+        "parameters": [
+          { "in": "formData", "name": "name", "type": "string" },
+          { "in": "formData", "name": "age", "type": "integer" },
+          { "in": "formData", "name": "mobile", "type": "string" },
+          { "in": "formData", "name": "email", "type": "string" },
+          { "in": "formData", "name": "city", "type": "string" }
+        ],
+        "security": [{ "Bearer": [] }],
+        "responses": { "200": { "description": "Profile saved" } }
+      }
+    },
+    "/profile": {
+      "get": {
+        "summary": "Fetch user profile",
+        "security": [{ "Bearer": [] }],
+        "responses": {
+          "200": {
+            "description": "User profile data",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "username": { "type": "string" },
+                "name": { "type": "string" },
+                "email": { "type": "string" },
+                "mobile": { "type": "string" },
+                "city": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "securityDefinitions": {
+    "Bearer": {
+      "type": "apiKey",
+      "name": "Authorization",
+      "in": "header",
+      "description": "Enter: Bearer <your_token>"
+    }
+  }
+}

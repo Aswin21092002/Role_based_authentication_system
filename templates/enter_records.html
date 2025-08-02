@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Enter Records</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .form-container {
+      background-color: white;
+      padding: 40px 30px;
+      border-radius: 15px;
+      box-shadow: 0px 12px 30px rgba(0, 0, 0, 0.2);
+      width: 350px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 25px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #007bff;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    a {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #007bff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .success-message {
+      color: green;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Enter Your Profile Information</h2>
+    {% if success %}
+      <p class="success-message">{{ success }}</p>
+    {% endif %}
+    <form method="POST">
+      <input name="name" placeholder="Name" value="{{ user.name if user else '' }}" required>
+      <input type="number" name="age" placeholder="Age" value="{{ user.age if user else '' }}" required>
+      <input name="mobile" placeholder="Mobile" value="{{ user.mobile if user else '' }}" required>
+      <input type="email" name="email" placeholder="Email" value="{{ user.email if user else '' }}" required>
+      <input name="city" placeholder="City" value="{{ user.city if user else '' }}" required>
+      <button type="submit">💾 Save</button>
+    </form>
+    <a href="{{ url_for('auth.user_options') }}">⬅ Back to Options</a>
+  </div>
+</body>
+</html>

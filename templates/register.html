@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+    function validateForm() {
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirm_password").value;
+      const errorDiv = document.getElementById("error");
+
+      if (password !== confirmPassword) {
+        errorDiv.textContent = "❌ Passwords do not match!";
+        return false; // prevent form submission
+      }
+
+      errorDiv.textContent = "";
+      return true; // allow form submission
+    }
+  </script>
+</head>
+<body>
+<div class="card">
+  <h2>Register</h2>
+  {% if error %}
+    <p style="color:red;">{{ error }}</p>
+  {% endif %}
+  <form method="POST">
+    <input name="username" placeholder="Username" required><br>
+    <input type="password" name="password" placeholder="Password" required><br>
+    <input type="password" name="confirm_password" placeholder="Confirm Password" required><br>
+    <select name="role">
+      <option value="admin">Admin</option>
+      <option value="superadmin">Super Admin</option>
+    </select><br>
+    <button type="submit">Register</button>
+  </form>
+  <p>Already have an account? <a href="{{ url_for('auth.login') }}">Login here</a></p>
+</body>
+</html>
